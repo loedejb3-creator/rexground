@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>rexground — regex tester</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">rexground</span>
+    <span class="tagline">test regular expressions safely — matches are capped, rendering is escaped</span>
+  </header>
+
+  <main class="card">
+    <div class="patrow">
+      <span class="slash">/</span>
+      <input id="pattern" spellcheck="false" placeholder="(\w+)@(\w+)\.com" value="(\w+)@(\w+)\.com">
+      <span class="slash">/</span>
+      <input id="flags" spellcheck="false" value="g" maxlength="7" placeholder="flags">
+    </div>
+    <div class="error hidden" id="error"></div>
+
+    <label class="field"><span>Test text</span>
+      <textarea id="text" spellcheck="false">alice@example.com
+bob@test.org
+not an email</textarea>
+    </label>
+
+    <div class="tabs">
+      <button id="tabMatch" class="active" type="button">Matches</button>
+      <button id="tabReplace" type="button">Replace preview</button>
+    </div>
+
+    <section id="paneMatch">
+      <div class="stat" id="matchStat"></div>
+      <div id="highlight" class="highlight"></div>
+      <div id="matchList" class="matchlist"></div>
+    </section>
+
+    <section id="paneReplace" class="hidden">
+      <label class="field"><span>Replacement (supports $1, $&amp;)</span>
+        <input id="replacement" spellcheck="false" value="$2 → $1">
+      </label>
+      <div class="stat" id="replaceStat"></div>
+      <pre id="replaceResult" class="highlight"></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Patterns are limited to 1000 chars, text to 100k, and at most 200 matches are
+    collected per run — inputs stay small enough that runaway patterns can't do
+    damage. Match text is HTML-escaped before display, so captured input can never
+    inject markup. Everything runs locally; no third-party scripts.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
